@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	handle /api/* {
+		reverse_proxy {$LEDGER_API}
+	}
+
+	handle {
+		encode gzip
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
